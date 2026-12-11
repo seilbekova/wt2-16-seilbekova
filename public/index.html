@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tempo &amp; Delay Calculator · Variant 16</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">♪ Tempo &amp; Delay</a>
+    <nav><a href="/">Calculator</a> <a href="/api/history">History (JSON)</a> <a href="/about">About</a></nav>
+  </header>
+
+  <main class="container">
+    <h1>Tempo and delay calculator</h1>
+    <p class="lead">Enter a tempo, a time signature and a number of bars. The server calculates
+      the length of one beat, delay times for an echo effect and the length of the bars.</p>
+
+    {{errorSummary}}
+
+    <form class="card" method="POST" action="/calculate">
+      <div class="field {{bpmClass}}">
+        <label for="bpm">Tempo, BPM (beats per minute)</label>
+        <input id="bpm" name="bpm" type="number" inputmode="numeric"
+               min="40" max="240" step="1" required value="{{bpm}}"
+               aria-describedby="bpm-hint bpm-error">
+        <small id="bpm-hint" class="hint">Whole number from 40 to 240. One beat = one quarter note.</small>
+        <small id="bpm-error" class="error-text">{{bpmError}}</small>
+      </div>
+
+      <div class="field {{timeSignatureClass}}">
+        <label for="timeSignature">Time signature</label>
+        <select id="timeSignature" name="timeSignature" required aria-describedby="ts-error">
+          <option value="4/4" {{sel_4_4}}>4/4 (4 quarter notes per bar)</option>
+          <option value="3/4" {{sel_3_4}}>3/4 (3 quarter notes per bar, waltz)</option>
+          <option value="6/8" {{sel_6_8}}>6/8 (6 eighth notes = 3 quarter notes per bar)</option>
+        </select>
+        <small id="ts-error" class="error-text">{{timeSignatureError}}</small>
+      </div>
+
+      <div class="field {{barsClass}}">
+        <label for="bars">Number of bars</label>
+        <input id="bars" name="bars" type="number" inputmode="numeric"
+               min="1" max="1000" step="1" required value="{{bars}}"
+               aria-describedby="bars-hint bars-error">
+        <small id="bars-hint" class="hint">Whole number from 1 to 1000.</small>
+        <small id="bars-error" class="error-text">{{barsError}}</small>
+      </div>
+
+      <button type="submit">Calculate</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">{{footer}}</footer>
+</body>
+</html>
