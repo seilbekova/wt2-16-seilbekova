@@ -1,0 +1,18 @@
+{
+  "name": "wt2-16-seilbekova",
+  "version": "1.0.0",
+  "description": "WT2 A1 - Variant 16: Music Library and Playlists. Tempo and delay calculator on plain Node.js (no Express).",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {}
+}
