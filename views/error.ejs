@@ -1,0 +1,17 @@
+<%- include('partials/header', { title: `Error ${status}` }) %>
+
+<h1><%= status %> · <%= status === 404 ? 'Not found' : status === 400 ? 'Bad request' : status === 409 ? 'Conflict' : 'Error' %></h1>
+<section class="card">
+  <p><%= message %></p>
+  <% if (Object.keys(errors).length) { %>
+    <ul class="error-list">
+      <% Object.values(errors).forEach((e) => { %><li><%= e %></li><% }) %>
+    </ul>
+  <% } %>
+  <p class="actions">
+    <a class="button" href="/tracks">Back to tracks</a>
+    <a class="button secondary" href="/">Home</a>
+  </p>
+</section>
+
+<%- include('partials/footer') %>
