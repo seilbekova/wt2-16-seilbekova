@@ -1,3 +1,11 @@
-During A1 and A2, I used AI assistance to help generate code according to the assignment requirements and understand how different parts of the project work.
+# AI usage
 
-My own contribution included installing and configuring the necessary tools, creating the GitHub repository, assembling the project file by file, and reviewing the generated code. I manually checked the formulas, ran tests, verified each route using the browser and Postman, and made Git commits throughout the development process. I also studied the code carefully to understand its logic and be able to explain how each part works.
+I used AI (Claude) in A1 and A2. It helped me make the code and explained it to me.
+
+I did these things myself:
+- I installed the programs and made the GitHub repository.
+- I made the project step by step, file by file.
+- I checked the formulas.
+- I tested the website in the browser and in Postman.
+- I made the commits.
+- I studied the code, and I can explain it.
