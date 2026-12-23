@@ -1,0 +1,77 @@
+<%
+  // One form for "new" and "edit". loadItem sets `item` only on edit routes.
+  const editing = typeof item !== 'undefined' && item;
+  const action = editing ? `/tracks/${item.id}` : '/tracks';
+  const v = (name) => values[name] ?? '';
+  const err = (name) => errors[name] ?? '';
+  const maxYear = new Date().getFullYear();
+%>
+<%- include('../partials/header', { title: editing ? 'Edit track' : 'New track' }) %>
+
+<h1><%= editing ? `Edit: ${item.title}` : 'New track' %></h1>
+
+<% if (formError) { %><div class="alert" role="alert"><%= formError %></div><% } %>
+<% if (Object.keys(errors).length) { %>
+  <div class="alert" role="alert">
+    <strong>Please fix <%= Object.keys(errors).length %> error(s):</strong>
+    <ul><% Object.values(errors).forEach((e) => { %><li><%= e %></li><% }) %></ul>
+  </div>
+<% } %>
+
+<form class="card" method="POST" action="<%= action %>">
+  <div class="field <%= err('title') && 'has-error' %>">
+    <label for="title">Title *</label>
+    <input id="title" name="title" required minlength="1" maxlength="200" value="<%= v('title') %>">
+    <small class="error-text"><%= err('title') %></small>
+  </div>
+
+  <div class="field <%= err('artist') && 'has-error' %>">
+    <label for="artist">Artist *</label>
+    <input id="artist" name="artist" required minlength="1" maxlength="100" value="<%= v('artist') %>">
+    <small class="error-text"><%= err('artist') %></small>
+  </div>
+
+  <div class="field <%= err('album') && 'has-error' %>">
+    <label for="album">Album</label>
+    <input id="album" name="album" maxlength="200" value="<%= v('album') %>">
+    <small class="error-text"><%= err('album') %></small>
+  </div>
+
+  <div class="field <%= err('durationSec') && 'has-error' %>">
+    <label for="durationSec">Duration, seconds *</label>
+    <input id="durationSec" name="durationSec" type="number" required min="1" max="3600" step="1" value="<%= v('durationSec') %>">
+    <small class="hint">From 1 to 3600 (1 hour).</small>
+    <small class="error-text"><%= err('durationSec') %></small>
+  </div>
+
+  <div class="field <%= err('genre') && 'has-error' %>">
+    <label for="genre">Genre *</label>
+    <select id="genre" name="genre" required>
+      <option value="">Choose a genre</option>
+      <% genres.forEach((g) => { %>
+        <option value="<%= g %>" <%= v('genre') === g ? 'selected' : '' %>><%= g %></option>
+      <% }) %>
+    </select>
+    <small class="error-text"><%= err('genre') %></small>
+  </div>
+
+  <div class="field <%= err('bpm') && 'has-error' %>">
+    <label for="bpm">BPM (tempo)</label>
+    <input id="bpm" name="bpm" type="number" min="40" max="240" step="1" value="<%= v('bpm') %>">
+    <small class="hint">Optional, from 40 to 240.</small>
+    <small class="error-text"><%= err('bpm') %></small>
+  </div>
+
+  <div class="field <%= err('releaseYear') && 'has-error' %>">
+    <label for="releaseYear">Release year *</label>
+    <input id="releaseYear" name="releaseYear" type="number" required min="1900" max="<%= maxYear %>" step="1" value="<%= v('releaseYear') %>">
+    <small class="error-text"><%= err('releaseYear') %></small>
+  </div>
+
+  <div class="actions">
+    <button type="submit"><%= editing ? 'Save changes' : 'Create track' %></button>
+    <a class="button secondary" href="<%= editing ? `/tracks/${item.id}` : '/tracks' %>">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

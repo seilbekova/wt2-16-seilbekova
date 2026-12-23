@@ -129,3 +129,22 @@ th { color: var(--muted); font-weight: 600; }
   h1 { font-size: 1.9rem; }
   .card { padding: 1.5rem; }
 }
+
+/* ---- A2 additions ---- */
+.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.site-header nav a { margin-left: 0; }
+.badge { background: #ece9ff; color: var(--accent); border-color: var(--accent); }
+.flash { background: #dcf5e3; color: #17663a; border: 1px solid #17663a; border-radius: 8px; padding: .6rem 1rem; }
+.filters { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+.filters .field { margin-bottom: 0; }
+.filter-actions { display: flex; gap: .5rem; align-items: end; }
+.actions form { display: inline; margin: 0; }
+button.danger { background: var(--error); }
+.pagination { display: flex; gap: .75rem; align-items: center; justify-content: center; margin: 1rem 0; }
+.plain { padding-left: 1.2rem; }
+.error-list { color: var(--error); }
+.hint { margin-top: .15rem; }
+@media (min-width: 720px) {
+  .filters { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .filter-actions { grid-column: 1 / -1; }
+}

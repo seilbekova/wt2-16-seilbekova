@@ -1,0 +1,85 @@
+<%- include('../partials/header', { title: 'Tracks' }) %>
+<%
+  // Link to another page that keeps the current search, filter and sort
+  const pageLink = (n) => {
+    const params = new URLSearchParams();
+    for (const key of ['q', 'genre', 'sort', 'order', 'limit']) {
+      if (filters[key] !== undefined) params.set(key, filters[key]);
+    }
+    params.set('page', n);
+    return `/tracks?${params}`;
+  };
+  const sort = filters.sort ?? 'createdAt';
+  const order = filters.order ?? 'desc';
+%>
+
+<h1>Tracks</h1>
+<% if (message) { %><p class="flash" role="status"><%= message %></p><% } %>
+
+<form class="card filters" method="GET" action="/tracks">
+  <div class="field">
+    <label for="q">Search (title, artist, album)</label>
+    <input id="q" name="q" type="search" maxlength="100" value="<%= filters.q ?? '' %>">
+  </div>
+  <div class="field">
+    <label for="genre">Genre</label>
+    <select id="genre" name="genre">
+      <option value="">All genres</option>
+      <% genres.forEach((g) => { %>
+        <option value="<%= g %>" <%= filters.genre === g ? 'selected' : '' %>><%= g %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <% [['createdAt', 'Date added'], ['title', 'Title'], ['artist', 'Artist'], ['releaseYear', 'Release year'], ['durationSec', 'Duration']].forEach(([value, text]) => { %>
+        <option value="<%= value %>" <%= sort === value ? 'selected' : '' %>><%= text %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc" <%= order === 'asc' ? 'selected' : '' %>>Ascending</option>
+      <option value="desc" <%= order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit">Apply</button>
+    <a class="button secondary" href="/tracks">Reset</a>
+  </div>
+</form>
+
+<p><%= total %> track(s) found · <a href="/tracks/new">+ Add a track</a></p>
+
+<% if (items.length === 0) { %>
+  <p class="card">No tracks match your search.</p>
+<% } else { %>
+  <div class="table-wrap card">
+    <table>
+      <thead><tr><th>Title</th><th>Artist</th><th>Genre</th><th>Year</th><th>Duration</th></tr></thead>
+      <tbody>
+        <% items.forEach((t) => { %>
+          <tr>
+            <td><a href="/tracks/<%= t.id %>"><%= t.title %></a></td>
+            <td><%= t.artist %></td>
+            <td><span class="badge"><%= t.genre %></span></td>
+            <td><%= t.releaseYear %></td>
+            <td><%= mmss(t.durationSec) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<% if (pages > 1) { %>
+  <nav class="pagination" aria-label="Pages">
+    <% if (page > 1) { %><a class="button secondary" href="<%= pageLink(page - 1) %>">← Previous</a><% } %>
+    <span>Page <%= page %> of <%= pages %></span>
+    <% if (page < pages) { %><a class="button secondary" href="<%= pageLink(page + 1) %>">Next →</a><% } %>
+  </nav>
+<% } %>
+
+<%- include('../partials/footer') %>

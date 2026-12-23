@@ -7,12 +7,18 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test",
-    "seed": "node scripts/seed.js"
+    "test": "node --test"
+    
   },
   "engines": {
     "node": ">=22"
   },
   "license": "UNLICENSED",
-  "dependencies": {}
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
 }

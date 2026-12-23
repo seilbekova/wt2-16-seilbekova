@@ -4,3 +4,4 @@ data/history.json
 data/*.tmp
 uploads/
 .DS_Store
+desktop.ini

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000001",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "durationSec": 354,
+    "genre": "rock",
+    "bpm": 72,
+    "releaseYear": 1975,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000002",
+    "title": "Billie Jean",
+    "artist": "Michael Jackson",
+    "album": "Thriller",
+    "durationSec": 294,
+    "genre": "pop",
+    "bpm": 117,
+    "releaseYear": 1982,
+    "createdAt": "2026-12-01T11:00:00.000Z",
+    "updatedAt": "2026-12-01T11:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000003",
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "album": "Nevermind",
+    "durationSec": 301,
+    "genre": "rock",
+    "bpm": 117,
+    "releaseYear": 1991,
+    "createdAt": "2026-12-02T12:00:00.000Z",
+    "updatedAt": "2026-12-02T12:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000004",
+    "title": "Lose Yourself",
+    "artist": "Eminem",
+    "album": "8 Mile",
+    "durationSec": 326,
+    "genre": "hip-hop",
+    "bpm": 171,
+    "releaseYear": 2002,
+    "createdAt": "2026-12-02T13:00:00.000Z",
+    "updatedAt": "2026-12-02T13:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000005",
+    "title": "One More Time",
+    "artist": "Daft Punk",
+    "album": "Discovery",
+    "durationSec": 320,
+    "genre": "electronic",
+    "bpm": 123,
+    "releaseYear": 2000,
+    "createdAt": "2026-12-03T14:00:00.000Z",
+    "updatedAt": "2026-12-03T14:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000006",
+    "title": "So What",
+    "artist": "Miles Davis",
+    "album": "Kind of Blue",
+    "durationSec": 562,
+    "genre": "jazz",
+    "releaseYear": 1959,
+    "createdAt": "2026-12-03T15:00:00.000Z",
+    "updatedAt": "2026-12-03T15:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000007",
+    "title": "Clair de Lune",
+    "artist": "Claude Debussy",
+    "album": "Suite bergamasque",
+    "durationSec": 300,
+    "genre": "classical",
+    "releaseYear": 1905,
+    "createdAt": "2026-12-04T16:00:00.000Z",
+    "updatedAt": "2026-12-04T16:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000008",
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "durationSec": 200,
+    "genre": "pop",
+    "bpm": 171,
+    "releaseYear": 2019,
+    "createdAt": "2026-12-04T17:00:00.000Z",
+    "updatedAt": "2026-12-04T17:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-000000000009",
+    "title": "Levels",
+    "artist": "Avicii",
+    "album": "Levels",
+    "durationSec": 202,
+    "genre": "electronic",
+    "bpm": 126,
+    "releaseYear": 2011,
+    "createdAt": "2026-12-05T18:00:00.000Z",
+    "updatedAt": "2026-12-05T18:00:00.000Z"
+  },
+  {
+    "id": "5f3a0000-0000-4000-8000-00000000000a",
+    "title": "Tempo Test Loop",
+    "artist": "Aruna Seilbekova",
+    "album": "WT2 demo, student ID 251503",
+    "durationSec": 64,
+    "genre": "other",
+    "bpm": 120,
+    "releaseYear": 2026,
+    "createdAt": "2026-12-05T19:00:00.000Z",
+    "updatedAt": "2026-12-05T19:00:00.000Z"
+  }
+]

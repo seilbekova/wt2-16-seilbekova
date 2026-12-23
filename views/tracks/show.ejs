@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: item.title }) %>
+
+<% if (message) { %><p class="flash" role="status"><%= message %></p><% } %>
+
+<h1><%= item.title %></h1>
+<section class="card">
+  <dl class="pairs">
+    <dt>Artist</dt><dd><%= item.artist %></dd>
+    <dt>Album</dt><dd><%= item.album || '—' %></dd>
+    <dt>Duration</dt><dd><%= mmss(item.durationSec) %> (<%= item.durationSec %> s)</dd>
+    <dt>Genre</dt><dd><span class="badge"><%= item.genre %></span></dd>
+    <dt>BPM</dt><dd><%= item.bpm ?? '—' %></dd>
+    <dt>Release year</dt><dd><%= item.releaseYear %></dd>
+    <dt>Added</dt><dd><%= new Date(item.createdAt).toLocaleString('en-GB', { timeZone: 'Asia/Almaty' }) %></dd>
+    <dt>Updated</dt><dd><%= new Date(item.updatedAt).toLocaleString('en-GB', { timeZone: 'Asia/Almaty' }) %></dd>
+  </dl>
+</section>
+
+<div class="actions">
+  <a class="button" href="/tracks/<%= item.id %>/edit">Edit</a>
+  <% if (item.bpm) { %>
+    <a class="button secondary" href="/calculator?bpm=<%= item.bpm %>&timeSignature=4%2F4&bars=8">Delay times for <%= item.bpm %> BPM</a>
+  <% } %>
+  <form method="POST" action="/tracks/<%= item.id %>/delete" data-confirm="Delete this track?">
+    <button type="submit" class="danger">Delete</button>
+  </form>
+  <a class="button secondary" href="/tracks">Back to list</a>
+</div>
+
+<%- include('../partials/footer') %>

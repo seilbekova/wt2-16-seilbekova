@@ -1,0 +1,24 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<h1>Music Library and Playlists</h1>
+<p class="lead">A catalog of music tracks: title, artist, album, duration, genre, tempo and release year.
+  You can search, filter and sort tracks, add new ones, edit and delete them.
+  The tempo and delay calculator from A1 is here too.</p>
+
+<section class="card">
+  <h2>In the library: <%= total %> tracks</h2>
+  <% if (latest.length) { %>
+    <ul class="plain">
+      <% latest.forEach((t) => { %>
+        <li><a href="/tracks/<%= t.id %>"><%= t.title %></a> — <%= t.artist %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <p class="actions">
+    <a class="button" href="/tracks">All tracks</a>
+    <a class="button secondary" href="/tracks/new">Add a track</a>
+    <a class="button secondary" href="/calculator">Tempo calculator</a>
+  </p>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('partials/header', { title: 'About' }) %>
+
+<h1>About</h1>
+<section class="card">
+  <dl class="pairs">
+    <dt>Student</dt><dd><%= student.fullName %></dd>
+    <dt>Student ID</dt><dd><%= student.studentId %></dd>
+    <dt>Variant</dt><dd><%= student.variant %></dd>
+    <dt>Domain</dt><dd><%= student.domain %></dd>
+    <dt>Main resource</dt><dd><%= student.resource %></dd>
+    <dt>Course</dt><dd>WT (B) 1208 · A2: Express Architecture</dd>
+  </dl>
+</section>
+
+<%- include('partials/footer') %>
